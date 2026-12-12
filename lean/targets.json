@@ -24,6 +24,30 @@
           "value": "这个猜想考察，对每条边所属于的三角形个数施加局部限制，是否足以控制奇数阶团与偶数阶团的总数之差。"
         }
       },
+      "review": {
+        "boundary_cases": "The graph with zero vertices has only the empty clique and difference one. The sum includes both zero and the vertex count. The flatness test is vacuous for an edgeless graph.",
+        "correspondence": {
+          "conclusion": "The absolute difference between the total counts of odd and even cliques, including the empty clique, is at most one.",
+          "correspondence": "The integer signed sum starts at size zero and ends at the full vertex count. Even sizes contribute positively and odd sizes negatively, and absolute value gives the difference in the paper.",
+          "definitions": "Section one specifies finite simple undirected graphs and counts one empty clique. Definition Two dot Two defines flatness. Equation Fourteen gives the absolute parity difference.",
+          "hypotheses": "Every edge of the finite simple undirected graph is in at most two triangles. The Lean premise counts the third vertices of triangles through an edge.",
+          "reviewer": "site-review-tcRIu3YPYb9pIzpJ6Pt52p0gOBhApZW31lC5MqgGLZw",
+          "scope": "All flat graphs are in scope, including disconnected graphs, isolated vertices and edges, and graphs containing four-vertex cliques. The paper poses its questions on real-rootedness and uniform bounds separately.",
+          "source_statement": "Conjecture Two of the first arXiv version appears in section four on printed page six and says “Any flat graph is a balanced graph.” The preceding paragraph fixes the balance threshold at one."
+        },
+        "dependencies": "Mathlib supplies the simple graph clique finset. The target uses finite sets of common neighbors, finite clique counts, an integer sum and its absolute value.",
+        "domains": "A finite type describes the vertex set. SimpleGraph supplies undirected and loopless adjacency. Equality and adjacency are decidable on a finite graph.",
+        "evidence": {
+          "audit_sha256": "e01fc02186f5bfa2959c955f0b3db5aaccb616e8fc7a7028547bf62f4efadff1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1f071eda3f927cd5111415e728b5606299195f338fe4b3e95b1e3104666a24cb"
+        },
+        "nonvacuity": "A single-edge graph is flat as it has no triangles. The glued octahedra in the dossier also satisfy flatness and have absolute clique difference two.",
+        "preparer": "site-publication-d8ea888ae152f64c327247e412e9bd8061063894",
+        "reviewer": "site-review-tcRIu3YPYb9pIzpJ6Pt52p0gOBhApZW31lC5MqgGLZw",
+        "source_sha256": "e64888df9a7e8ff4638b2d679fe9def02e1b5b0e12431540f95c8329c514b79a",
+        "target_digest": "027b73e39f156f8cef8aae8cc3c5b14e7b3be849965349421acbc3ae879f2f23"
+      },
       "source": {
         "authors": [
           "Hossein Teimoori Faal"
@@ -34,7 +58,7 @@
         "revision": "d8ea888ae152f64c327247e412e9bd8061063894",
         "sha256": "e64888df9a7e8ff4638b2d679fe9def02e1b5b0e12431540f95c8329c514b79a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "027b73e39f156f8cef8aae8cc3c5b14e7b3be849965349421acbc3ae879f2f23"
     }
   }
