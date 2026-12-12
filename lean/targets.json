@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004703-BDB7-FlatGraphsAreBalanced",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is every finite simple undirected flat graph $G$ balanced? Equivalently, does $D_{\\mathrm{clique}}(G)\\le 1$ hold for every such graph?",
+          "title": "Are all flat graphs balanced? (Teimoori Faal, Conjecture Two)",
+          "value": "The conjecture asks whether a local limit on the number of triangles through an edge bounds the difference between the total counts of odd and even cliques."
+        },
+        "zh": {
+          "statement": "每个有限简单无向平坦图 $G$ 都是平衡图吗？等价地，是否对每个这样的图都有 $D_{\\mathrm{clique}}(G)\\le 1$？",
+          "title": "每个平坦图都是平衡图吗？（Teimoori Faal，猜想二）",
+          "value": "这个猜想考察，对每条边所属于的三角形个数施加局部限制，是否足以控制奇数阶团与偶数阶团的总数之差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hossein Teimoori Faal"
+        ],
+        "locator": "Section Four, printed page six, Conjecture Two, following Equation Fourteen and the definition of a balanced graph.",
+        "path": "README.md",
+        "prior_credit": "Hossein Teimoori Faal proposed the conjecture. In its study of clique roots, Trureturing recorded a flat graph formed by identifying one vertex of two octahedral graphs. The value of its clique polynomial at negative one is negative two, which also gives a counterexample to the balance conjecture.",
+        "revision": "d8ea888ae152f64c327247e412e9bd8061063894",
+        "sha256": "e64888df9a7e8ff4638b2d679fe9def02e1b5b0e12431540f95c8329c514b79a"
+      },
+      "state": "preparing",
+      "target_digest": "027b73e39f156f8cef8aae8cc3c5b14e7b3be849965349421acbc3ae879f2f23"
+    }
+  }
 }
