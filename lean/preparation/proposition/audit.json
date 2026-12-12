@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The binders include the empty vertex type, disconnected graphs and isolated vertices.",
+      "clause": "graph-domain",
+      "conclusion": "For each graph in this domain the remaining implication asks whether flatness forces balance.",
+      "definitions": "Fintype makes the vertex set finite and SimpleGraph makes adjacency symmetric and irreflexive.",
+      "dependencies": "The imported Mathlib module provides the graph structure and finite clique infrastructure.",
+      "hypotheses": "Decidable equality and decidable adjacency supply finite counting operations available for all finite graphs.",
+      "nonvacuity": "An edgeless graph on one vertex is in the domain and satisfies the flatness premise.",
+      "quantifiers": "The universal statement ranges over every finite vertex set and every simple graph on it.",
+      "scope_and_credit": "Section one of Faal’s paper supplies the standing graph convention for his Conjecture Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edge in zero, one or two triangles satisfies the local test. Edgeless graphs fulfill it vacuously.",
+      "clause": "flatness",
+      "conclusion": "The number of triangles through each edge must be at most two, with equality allowed.",
+      "definitions": "Each common neighbor determines one triangle through the edge. Looplessness excludes both endpoints.",
+      "dependencies": "Filtering the finite vertex universe by adjacency to both endpoints counts each third vertex once.",
+      "hypotheses": "The hypothesis checks only adjacent pairs, as required by the definition for edges.",
+      "nonvacuity": "A single-edge graph is flat. The glued octahedra in the dossier attain two triangles at every edge.",
+      "quantifiers": "For every pair of adjacent vertices the two orientations of each edge give the same bound.",
+      "scope_and_credit": "The hypothesis comes from Faal’s Definition Two dot Two on printed page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is the only zero-vertex clique, including for the graph on the empty vertex set.",
+      "clause": "clique-count",
+      "conclusion": "Exactly one clique contributes at size zero. Each count is signed according to the parity of its size.",
+      "definitions": "A clique of a given size is a vertex set of that size inducing a complete subgraph. Its finset cardinality counts each such set once.",
+      "dependencies": "Mathlib supplies cliqueFinset, and coercion to the integers preserves each natural cardinality.",
+      "hypotheses": "The mathematical clique count needs only a finite graph. The instance arguments supply its finite enumeration.",
+      "nonvacuity": "The graph on one vertex has an empty clique and a singleton clique, contributing to both parity totals.",
+      "quantifiers": "The finite sum includes each size from zero through the number of vertices. Larger sizes have no cliques.",
+      "scope_and_credit": "Faal fixes the empty clique convention in section one and describes the parity classes before Equation Fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal totals give zero. In the empty graph only the even total contributes, from the empty clique.",
+      "clause": "parity-difference",
+      "conclusion": "Int.natAbs of the signed count gives the nonnegative absolute difference of Equation Fourteen.",
+      "definitions": "The paper takes odd minus even inside absolute value bars. Lean’s alternating sum takes even minus odd, with the same absolute value.",
+      "dependencies": "The correspondence uses the parity signs of integer powers of negative one and absolute value under negation.",
+      "hypotheses": "The parity difference is defined for the whole graph domain. Flatness enters as the premise of the bound.",
+      "nonvacuity": "The fixed dossier gives twenty-seven odd cliques and twenty-five even cliques for the glued graph, with absolute difference two.",
+      "quantifiers": "The two parity totals cover all admissible clique sizes of the same arbitrary finite simple graph.",
+      "scope_and_credit": "Faal defines the difference in Equation Fourteen. Trureturing later documented the glued graph and its clique counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph attains the bound. The graph on one isolated vertex has difference zero.",
+      "clause": "balance-bound",
+      "conclusion": "The conclusion is the weak inequality with upper bound one, which includes equality.",
+      "definitions": "The definition before Conjecture Two calls a graph balanced when the absolute parity difference is at most one.",
+      "dependencies": "The final comparison uses natural number order on Int.natAbs of the integer count.",
+      "hypotheses": "Flatness is the sole mathematical premise within the standing finite simple undirected graph domain.",
+      "nonvacuity": "The flat glued graph in the dossier has absolute difference two, above the asserted bound.",
+      "quantifiers": "The bound is required for every graph after assuming flatness, and one is fixed for the entire class.",
+      "scope_and_credit": "Faal’s Conjecture Two fixes the bound for flat graphs. His Question Four dot Three asks which classes admit a uniform positive bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1f071eda3f927cd5111415e728b5606299195f338fe4b3e95b1e3104666a24cb",
+  "repository": "lean4human/L4H-20261212-004703-BDB7-FlatGraphsAreBalanced",
+  "reviewer_operation": "site-review-tcRIu3YPYb9pIzpJ6Pt52p0gOBhApZW31lC5MqgGLZw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section one of Faal’s first arXiv version supplies the graph domain, clique counts and the empty clique convention. Definition Two dot Two supplies the sole graph premise. Equation Fourteen defines the absolute parity difference and the paragraph before Conjecture Two fixes the bound at one. The Lean target preserves the universal implication and counts every clique size from zero through the vertex count. Reversing the subtraction inside absolute value leaves the conclusion unchanged.",
+  "source_digest": "e64888df9a7e8ff4638b2d679fe9def02e1b5b0e12431540f95c8329c514b79a",
+  "target_id": "proposition"
+}
